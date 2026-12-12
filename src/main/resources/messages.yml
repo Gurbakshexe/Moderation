@@ -1,0 +1,150 @@
+# ─────────────────────────────────────────────────────────────
+#  Moderation 1.0  -  messages.yml
+#  Supports legacy (&c) and hex (&#RRGGBB) colour codes.
+#  Always keep text in double quotes.
+#  {prefix} is replaced by the prefix below.
+# ─────────────────────────────────────────────────────────────
+
+prefix: "&#00B5FFMODERATION &7▶"
+
+no-permission: "{prefix} &fYou don't have permission to do that."
+database-error: "{prefix} &fA database error occurred. Check the console."
+login-error: "&fThe moderation database is unavailable.\n&fPlease try again in a moment."
+player-not-found: "{prefix} &f{player} has never joined the network."
+invalid-duration: "{prefix} &fInvalid duration. Examples: 30m, 12h, 7d, 2w, 1mo, 1y, 1d12h."
+cannot-punish: "{prefix} &fYou cannot punish {player}."
+no-ip: "{prefix} &fNo IP address is stored for {player}."
+reloaded: "{prefix} &fConfiguration and messages reloaded."
+plugin-info: "{prefix} &fModeration 1.0 by Gurbaksh &8| &f/moderation reload"
+
+# Shown to a muted player when they chat or use a blocked command.
+muted: "{prefix} &fYou are muted. Reason: {reason} &8| &fRemaining: {remaining}"
+
+words:
+  permanent: "Permanent"
+  never: "Never"
+  console: "Console"
+  active: "Active"
+  expired: "Expired"
+  removed: "Removed"
+  none: "-"
+
+types:
+  ban: "Ban"
+  ipban: "IP Ban"
+  mute: "Mute"
+  kick: "Kick"
+
+usage:
+  ban: "{prefix} &fUsage: /ban <player> <reason>"
+  tempban: "{prefix} &fUsage: /tempban <player> <duration> <reason>"
+  unban: "{prefix} &fUsage: /unban <player>"
+  banip: "{prefix} &fUsage: /banip <player> <reason>"
+  unbanip: "{prefix} &fUsage: /unbanip <player>"
+  kick: "{prefix} &fUsage: /kick <player> <reason>"
+  mute: "{prefix} &fUsage: /mute <player> <reason>"
+  tempmute: "{prefix} &fUsage: /tempmute <player> <duration> <reason>"
+  unmute: "{prefix} &fUsage: /unmute <player>"
+  history: "{prefix} &fUsage: /history <player>"
+  checkban: "{prefix} &fUsage: /checkban <player>"
+
+already:
+  ban: "{prefix} &f{player} is already banned."
+  ipban: "{prefix} &fThe IP of {player} is already banned."
+  mute: "{prefix} &f{player} is already muted."
+
+not-active:
+  ban: "{prefix} &f{player} is not banned."
+  ipban: "{prefix} &fThe IP of {player} is not banned."
+  mute: "{prefix} &f{player} is not muted."
+
+success:
+  ban: "{prefix} &fYou permanently banned {player}. Reason: {reason}"
+  tempban: "{prefix} &fYou banned {player} for {duration}. Reason: {reason}"
+  banip: "{prefix} &fYou IP banned {player}. Reason: {reason}"
+  kick: "{prefix} &fYou kicked {player}. Reason: {reason}"
+  mute: "{prefix} &fYou permanently muted {player}. Reason: {reason}"
+  tempmute: "{prefix} &fYou muted {player} for {duration}. Reason: {reason}"
+  unban: "{prefix} &fYou unbanned {player}."
+  unbanip: "{prefix} &fYou IP unbanned {player}."
+  unmute: "{prefix} &fYou unmuted {player}."
+
+# Sent to players with moderation.notify (network wide).
+broadcast:
+  ban: "{prefix} &f{staff} banned {player} &8| &f{reason}"
+  tempban: "{prefix} &f{staff} banned {player} for {duration} &8| &f{reason}"
+  banip: "{prefix} &f{staff} IP banned {player} &8| &f{reason}"
+  kick: "{prefix} &f{staff} kicked {player} &8| &f{reason}"
+  mute: "{prefix} &f{staff} muted {player} &8| &f{reason}"
+  tempmute: "{prefix} &f{staff} muted {player} for {duration} &8| &f{reason}"
+  unban: "{prefix} &f{staff} unbanned {player}"
+  unbanip: "{prefix} &f{staff} IP unbanned {player}"
+  unmute: "{prefix} &f{staff} unmuted {player}"
+
+history:
+  empty: "{prefix} &f{player} has a clean record."
+  header: "{prefix} &fPunishment history of {player}"
+  summary: "&7 Bans &f{bans} &8| &7Mutes &f{mutes} &8| &7Kicks &f{kicks} &8| &7Total &f{total}"
+  entry: "&8 #{id} &f{type} &8» &f{date} &8» &f{staff} &8» &f{reason} &8» &f{duration} &8» &f{status}"
+  footer: "&7 Showing the latest {shown} of {total} entries."
+
+checkban:
+  not-banned: "{prefix} &f{player} is not banned."
+  banned:
+    - "{prefix} &f{player} is banned."
+    - "&7 Type &8» &f{type}"
+    - "&7 Reason &8» &f{reason}"
+    - "&7 Banned by &8» &f{staff}"
+    - "&7 Date &8» &f{date}"
+    - "&7 Duration &8» &f{duration}"
+    - "&7 Expires &8» &f{expires}"
+    - "&7 Remaining &8» &f{remaining}"
+    - "&7 ID &8» &f#{id}"
+
+# Screens shown when a player is kicked / denied login.
+# Placeholders: {reason} {staff} {duration} {expires} {remaining} {id} {date} {appeal} {player}
+screens:
+  ban:
+    - "&#00B5FF&lMODERATION"
+    - "&8&m                                        "
+    - ""
+    - "&#FF3B30&lYOU ARE BANNED"
+    - "&7This ban applies to the whole network."
+    - ""
+    - "&7Reason &8» &f{reason}"
+    - "&7Banned by &8» &f{staff}"
+    - "&7Duration &8» &f{duration}"
+    - "&7Expires &8» &f{expires}"
+    - "&7Ban ID &8» &f#{id}"
+    - ""
+    - "&7Appeal &8» &f{appeal}"
+    - ""
+    - "&8&m                                        "
+  ip-ban:
+    - "&#00B5FF&lMODERATION"
+    - "&8&m                                        "
+    - ""
+    - "&#C4001A&lYOUR IP ADDRESS IS BANNED"
+    - "&7This ban applies to the whole network."
+    - ""
+    - "&7Reason &8» &f{reason}"
+    - "&7Banned by &8» &f{staff}"
+    - "&7Duration &8» &f{duration}"
+    - "&7Expires &8» &f{expires}"
+    - "&7Ban ID &8» &f#{id}"
+    - ""
+    - "&7Appeal &8» &f{appeal}"
+    - ""
+    - "&8&m                                        "
+  kick:
+    - "&#00B5FF&lMODERATION"
+    - "&8&m                                        "
+    - ""
+    - "&#FFD60A&lYOU WERE KICKED"
+    - ""
+    - "&7Reason &8» &f{reason}"
+    - "&7Kicked by &8» &f{staff}"
+    - ""
+    - "&7You may reconnect at any time."
+    - ""
+    - "&8&m                                        "

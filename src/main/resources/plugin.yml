@@ -1,0 +1,63 @@
+name: Moderation
+version: '1.0'
+main: exe.gurbaksh.moderation.paper.ModerationPaper
+api-version: '1.21'
+folia-supported: true
+author: Gurbaksh
+softdepend: [LuckPerms]
+
+commands:
+  ban:
+    usage: /ban <player> <reason>
+  tempban:
+    usage: /tempban <player> <duration> <reason>
+  unban:
+    usage: /unban <player>
+  banip:
+    usage: /banip <player> <reason>
+  unbanip:
+    usage: /unbanip <player>
+  kick:
+    usage: /kick <player> <reason>
+  mute:
+    usage: /mute <player> <reason>
+  tempmute:
+    usage: /tempmute <player> <duration> <reason>
+  unmute:
+    usage: /unmute <player>
+  history:
+    usage: /history <player>
+  checkban:
+    usage: /checkban <player>
+  moderation:
+    usage: /moderation reload
+
+permissions:
+  moderation.ban:
+    default: op
+  moderation.tempban:
+    default: op
+  moderation.unban:
+    default: op
+  moderation.banip:
+    default: op
+  moderation.unbanip:
+    default: op
+  moderation.kick:
+    default: op
+  moderation.mute:
+    default: op
+  moderation.tempmute:
+    default: op
+  moderation.unmute:
+    default: op
+  moderation.history:
+    default: op
+  moderation.checkban:
+    default: op
+  moderation.reload:
+    default: op
+  moderation.notify:
+    default: op
+  moderation.bypass:
+    default: false

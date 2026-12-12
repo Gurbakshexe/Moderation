@@ -1,0 +1,124 @@
+# ─────────────────────────────────────────────────────────────
+#  Moderation 1.0  -  config.yml
+#  Use the SAME database settings on the proxy and every backend
+#  server so punishments are shared across the whole network.
+# ─────────────────────────────────────────────────────────────
+
+# Database (create one in the Pterodactyl panel -> Databases tab)
+database:
+  host: "127.0.0.1"
+  port: 3306
+  name: "moderation"
+  username: "moderation"
+  password: "change-me"
+  ssl: false
+  table-prefix: "moderation_"
+  pool:
+    max-size: 6
+    min-idle: 1
+    max-lifetime-seconds: 1800
+    connection-timeout-seconds: 10
+
+settings:
+  # Name of THIS server, stored with every punishment and shown in the webhook.
+  server-name: "Server"
+  # Used when a staff member does not give a reason.
+  default-reason: "No reason specified"
+  # If true, a reason is mandatory for every command that takes one.
+  require-reason: false
+  # Shown on the ban screen as {appeal}.
+  appeal: "Join our Discord"
+  # Date format and time zone used in history, ban screens and webhooks.
+  date-format: "dd MMM yyyy, HH:mm"
+  timezone: "UTC"
+  # How many entries /history shows.
+  history-limit: 10
+  # If the database is unreachable during login: true = let the player in,
+  # false = deny the login with the "login-error" message.
+  fail-open: true
+
+# Cross-server sync. Every instance checks the database for new events
+# (kicks, mute changes, staff notifications) at this interval.
+sync:
+  poll-interval-seconds: 2
+
+mute:
+  # Commands a muted player cannot use (without the leading slash).
+  blocked-commands:
+    - "msg"
+    - "tell"
+    - "w"
+    - "whisper"
+    - "r"
+    - "reply"
+    - "me"
+    - "say"
+    - "t"
+    - "pm"
+    - "emsg"
+    - "etell"
+    - "minecraft:msg"
+    - "minecraft:tell"
+    - "minecraft:w"
+    - "minecraft:me"
+    - "minecraft:say"
+
+# Staff notification when someone is punished (players with moderation.notify).
+# The text lives in messages.yml under "broadcast".
+broadcast:
+  enabled: true
+
+# Discord webhook. Embed colours / titles / descriptions are editable.
+webhook:
+  enabled: false
+  url: ""
+  username: "Moderation"
+  avatar-url: ""
+  # {uuid} is replaced by the punished player's UUID. Leave empty to disable.
+  thumbnail: "https://mc-heads.net/avatar/{uuid}/128"
+  footer: "Moderation • {server}"
+  labels:
+    player: "Player"
+    staff: "Staff"
+    reason: "Reason"
+    duration: "Duration"
+    expires: "Expires"
+    id: "Punishment ID"
+    server: "Server"
+  embeds:
+    ban:
+      title: "Player Banned"
+      description: "**{player}** has been permanently banned."
+      color: "#FF3B30"
+    tempban:
+      title: "Player Temporarily Banned"
+      description: "**{player}** has been temporarily banned."
+      color: "#FF9500"
+    banip:
+      title: "IP Banned"
+      description: "**{player}** has been IP banned."
+      color: "#C4001A"
+    kick:
+      title: "Player Kicked"
+      description: "**{player}** has been kicked."
+      color: "#FFD60A"
+    mute:
+      title: "Player Muted"
+      description: "**{player}** has been permanently muted."
+      color: "#AF52DE"
+    tempmute:
+      title: "Player Temporarily Muted"
+      description: "**{player}** has been temporarily muted."
+      color: "#BF5AF2"
+    unban:
+      title: "Player Unbanned"
+      description: "**{player}** has been unbanned."
+      color: "#34C759"
+    unbanip:
+      title: "IP Unbanned"
+      description: "**{player}** has been IP unbanned."
+      color: "#30D158"
+    unmute:
+      title: "Player Unmuted"
+      description: "**{player}** has been unmuted."
+      color: "#00B5FF"

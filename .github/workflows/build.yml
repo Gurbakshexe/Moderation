@@ -1,0 +1,42 @@
+name: Build Moderation
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Build with Maven
+        run: mvn -B -ntp clean package
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Moderation-1.0
+          path: target/Moderation-1.0.jar
+
+      - name: Replace the v1.0 release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete v1.0 --cleanup-tag --yes || true
+          gh release create v1.0 target/Moderation-1.0.jar \
+            --target "$GITHUB_SHA" \
+            --title "Moderation 1.0" \
+            --notes "Moderation 1.0 for Velocity, Paper and Folia (1.21.1 - 26.3). Drop Moderation-1.0.jar into the plugins folder of the proxy and every backend server."
