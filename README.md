@@ -46,6 +46,10 @@ To punish names that never joined, set `settings.unknown-players` to `mojang` (p
   A punishment that was saved is never reported as failed because of a sync or webhook problem.
 * **Sync:** servers exchange kicks / mute changes / staff alerts through the database every
   `sync.poll-interval-seconds` (default 2).
+* **Velocity has no permission system.** Without LuckPerms on the proxy every player would pass every permission
+  check, so by default (`settings.proxy-commands: auto`) the commands are registered on the proxy only when
+  LuckPerms is installed there. Otherwise use them on the backend servers; bans, kicks and mutes still apply
+  network-wide through the database.
 * `moderation.bypass` is checked on the server the target is currently on.
 
 ## Build

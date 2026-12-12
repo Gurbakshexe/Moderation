@@ -47,6 +47,23 @@ public final class ModerationVelocity {
 
         server.getEventManager().register(this, new VelocityListener(core));
 
+        // Velocity has no permission system of its own: without a permission plugin every player
+        // would pass every permission check. In "auto" mode the commands are only registered on the
+        // proxy when LuckPerms is installed there; otherwise they run on the backend servers.
+        String mode = core.config().string("settings.proxy-commands", "auto").trim().toLowerCase();
+        boolean luckPerms = server.getPluginManager().isLoaded("luckperms");
+        boolean register = mode.equals("true") || (mode.equals("auto") && luckPerms);
+        if (!register) {
+            logger.warn("Moderation commands are NOT registered on the proxy (no permission plugin found). "
+                    + "Use them on the backend servers, or install LuckPerms on Velocity "
+                    + "(or set settings.proxy-commands to true). Bans, kicks and mutes still apply network-wide.");
+            return;
+        }
+        if (!luckPerms) {
+            logger.warn("settings.proxy-commands is true but LuckPerms is not installed on the proxy: "
+                    + "Velocity lets every player use these commands without a permission plugin!");
+        }
+
         CommandManager manager = server.getCommandManager();
         for (ModCommand command : core.commands().values()) {
             CommandMeta meta = manager.metaBuilder(command.name()).plugin(this).build();

@@ -44,6 +44,11 @@ settings:
   #   mojang   - look the name up at Mojang (online-mode / premium networks)
   #   offline  - use the offline-mode UUID (cracked / offline-mode networks)
   unknown-players: "disabled"
+  # Velocity only: register the commands on the proxy?
+  #   auto  - only when LuckPerms is installed on the proxy (safe default)
+  #   true  - always (anyone can use them if the proxy has no permission plugin!)
+  #   false - never; use the commands on the backend servers
+  proxy-commands: "auto"
 
 # Cross-server sync. Every instance checks the database for new events
 # (kicks, mute changes, staff notifications) at this interval.
