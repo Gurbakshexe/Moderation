@@ -5,7 +5,7 @@
 #  {prefix} is replaced by the prefix below.
 # ─────────────────────────────────────────────────────────────
 
-prefix: "&#00B5FFMODERATION &7▶"
+prefix: "&#00B5FF&lMODERATION &7▶"
 
 no-permission: "{prefix} &fYou don't have permission to do that."
 database-error: "{prefix} &fA database error occurred. Check the console."
