@@ -79,6 +79,11 @@ final class PaperPlatform implements Platform {
     }
 
     @Override
+    public boolean knowsNetwork() {
+        return false;
+    }
+
+    @Override
     public boolean enforcesChat() {
         return true;
     }

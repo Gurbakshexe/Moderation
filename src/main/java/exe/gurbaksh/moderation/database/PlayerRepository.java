@@ -22,7 +22,7 @@ public final class PlayerRepository {
     public void upsert(UUID uuid, String name, String ip, long now) throws SQLException {
         String sql = "INSERT INTO " + db.table("players") + " (uuid, name, name_lower, ip, first_seen, last_seen) "
                 + "VALUES (?, ?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE "
-                + "name = VALUES(name), name_lower = VALUES(name_lower), ip = VALUES(ip), last_seen = VALUES(last_seen)";
+                + "name = VALUES(name), name_lower = VALUES(name_lower), ip = COALESCE(VALUES(ip), ip), last_seen = VALUES(last_seen)";
         try (Connection c = db.connection(); PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setString(1, uuid.toString());
             ps.setString(2, name);

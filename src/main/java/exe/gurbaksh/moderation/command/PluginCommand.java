@@ -22,8 +22,13 @@ public final class PluginCommand extends AbstractCommand {
     @Override
     public void execute(Actor actor, String[] args) throws Exception {
         if (args.length >= 1 && args[0].equalsIgnoreCase("reload")) {
-            core.reload();
-            send(actor, "reloaded", Map.of());
+            try {
+                core.reload();
+                send(actor, "reloaded", Map.of());
+            } catch (Exception e) {
+                core.logger().error("Reload failed - the previous settings are still active", e);
+                send(actor, "reload-failed", Map.of());
+            }
             return;
         }
         send(actor, "plugin-info", Map.of());

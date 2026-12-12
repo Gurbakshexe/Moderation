@@ -61,6 +61,15 @@ public final class PunishCommand extends AbstractCommand {
         }
         Map<String, String> vars = Messages.vars("player", target.name());
 
+        if (actor.uuid() != null && actor.uuid().equals(target.uuid())) {
+            send(actor, "cannot-punish-self", vars);
+            return;
+        }
+        if (type == PunishmentType.KICK && core.platform().knowsNetwork()
+                && !core.platform().isOnline(target.uuid())) {
+            send(actor, "not-online", vars);
+            return;
+        }
         if (core.platform().hasBypass(target.uuid())) {
             send(actor, "cannot-punish", vars);
             return;

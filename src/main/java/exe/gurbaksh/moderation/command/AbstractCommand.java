@@ -37,7 +37,7 @@ abstract class AbstractCommand implements ModCommand {
 
     /** Looks the player up by name. Sends "player-not-found" and returns null when unknown. */
     protected PlayerRecord resolve(Actor actor, String playerName) throws SQLException {
-        Optional<PlayerRecord> record = core.players().findByName(playerName);
+        Optional<PlayerRecord> record = core.resolver().resolve(playerName);
         if (record.isEmpty()) {
             send(actor, "player-not-found", Messages.vars("player", playerName));
             return null;

@@ -25,7 +25,9 @@ public final class DiscordWebhook {
         this.core = core;
     }
 
-    public void send(String action, Map<String, String> vars) {
+    public void send(String action, Map<String, String> rawVars) {
+        Map<String, String> vars = new java.util.LinkedHashMap<>();
+        rawVars.forEach((k, v) -> vars.put(k, Text.strip(v)));
         YamlConfig cfg = core.config();
         if (!cfg.bool("webhook.enabled", false)) {
             return;

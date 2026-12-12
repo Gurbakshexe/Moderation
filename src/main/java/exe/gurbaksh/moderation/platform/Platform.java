@@ -29,6 +29,9 @@ public interface Platform {
     /** Sends a message to everyone online here holding the permission, plus the console. */
     void broadcast(String permission, Component message);
 
+    /** True when {@link #isOnline} covers the whole network (the proxy), so offline kicks can be refused. */
+    boolean knowsNetwork();
+
     /** Whether this instance enforces mutes (chat events). The proxy cannot cancel signed chat. */
     boolean enforcesChat();
 }

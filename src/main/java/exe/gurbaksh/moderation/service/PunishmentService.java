@@ -11,7 +11,11 @@ import exe.gurbaksh.moderation.platform.Actor;
 import java.sql.SQLException;
 import java.util.Map;
 
-/** Creates and revokes punishments, then fans the result out (kick, sync, staff broadcast, webhook). */
+/**
+ * Creates and revokes punishments, then fans the result out (kick, sync, staff broadcast, webhook).
+ * Once the database write succeeded the punishment exists: a failing fan-out step is logged but
+ * never reported to the staff member as a failed punishment.
+ */
 public final class PunishmentService {
 
     private final ModerationCore core;
@@ -38,14 +42,18 @@ public final class PunishmentService {
         Map<String, String> vars = core.messages().vars(p);
         vars.put("uuid", target.uuid().toString());
 
-        switch (type) {
-            case BAN -> core.sync().publish(NetworkEvent.KICK, target.uuid().toString(),
-                    core.messages().formatLines("screens.ban", vars));
-            case IPBAN -> core.sync().publish(NetworkEvent.KICK_IP, ip,
-                    core.messages().formatLines("screens.ip-ban", vars));
-            case KICK -> core.sync().publish(NetworkEvent.KICK, target.uuid().toString(),
-                    core.messages().formatLines("screens.kick", vars));
-            case MUTE -> core.sync().publish(NetworkEvent.MUTE, target.uuid().toString(), "");
+        try {
+            switch (type) {
+                case BAN -> core.sync().publish(NetworkEvent.KICK, target.uuid().toString(),
+                        core.messages().formatLines("screens.ban", vars));
+                case IPBAN -> core.sync().publish(NetworkEvent.KICK_IP, ip,
+                        core.messages().formatLines("screens.ip-ban", vars));
+                case KICK -> core.sync().publish(NetworkEvent.KICK, target.uuid().toString(),
+                        core.messages().formatLines("screens.kick", vars));
+                case MUTE -> core.sync().publish(NetworkEvent.MUTE, target.uuid().toString(), "");
+            }
+        } catch (SQLException e) {
+            core.logger().error("Punishment #{} was saved but could not be synced to other servers: {}", p.id(), e.getMessage());
         }
 
         announce(action, vars);
@@ -62,21 +70,32 @@ public final class PunishmentService {
             return false;
         }
         if (type == PunishmentType.MUTE) {
-            core.sync().publish(NetworkEvent.MUTE, target.uuid().toString(), "");
+            try {
+                core.sync().publish(NetworkEvent.MUTE, target.uuid().toString(), "");
+            } catch (SQLException e) {
+                core.logger().error("Unmute of {} was saved but could not be synced: {}", target.name(), e.getMessage());
+            }
         }
-        Map<String, String> vars = Messages.vars(
+        announce(action, Messages.vars(
                 "player", target.name(),
                 "staff", staff.name(),
                 "uuid", target.uuid().toString(),
-                "server", core.serverName());
-        announce(action, vars);
+                "server", core.serverName()));
         return true;
     }
 
-    private void announce(String action, Map<String, String> vars) throws SQLException {
-        if (core.config().bool("broadcast.enabled", true) && core.messages().has("broadcast." + action)) {
-            core.sync().publish(NetworkEvent.BROADCAST, null, core.messages().format("broadcast." + action, vars));
+    private void announce(String action, Map<String, String> vars) {
+        try {
+            if (core.config().bool("broadcast.enabled", true) && core.messages().has("broadcast." + action)) {
+                core.sync().publish(NetworkEvent.BROADCAST, null, core.messages().format("broadcast." + action, vars));
+            }
+        } catch (SQLException e) {
+            core.logger().warn("Could not broadcast the {} notification: {}", action, e.getMessage());
         }
-        core.webhook().send(action, vars);
+        try {
+            core.webhook().send(action, vars);
+        } catch (RuntimeException e) {
+            core.logger().warn("Webhook failed for {}: {}", action, e.getMessage());
+        }
     }
 }

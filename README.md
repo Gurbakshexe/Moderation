@@ -33,7 +33,20 @@ Mutes are enforced by the backend servers (Velocity cannot cancel signed chat), 
 Extra nodes: `moderation.notify` (receive staff alerts) and `moderation.bypass` (cannot be punished).
 Durations: `30m`, `12h`, `7d`, `2w`, `1mo`, `1y`, `1d12h`.
 
-Players must have joined the network once before they can be punished (their name and IP are recorded at login).
+Players normally must have joined the network once before they can be punished (their name and IP are recorded at login).
+To punish names that never joined, set `settings.unknown-players` to `mojang` (premium networks) or `offline`
+(offline-mode networks). Bedrock `.name` players always need to have joined once.
+
+## Production notes
+
+* **IP bans behind a proxy:** loopback / LAN / docker addresses are never stored or banned
+  (`settings.ignore-private-ips: true`), so a backend that only sees the proxy's address can't IP-ban everyone.
+  Make sure forwarding (Velocity modern forwarding) is enabled so backends see real IPs.
+* **Failures:** if the database is down, logins are allowed (`settings.fail-open`) and the error is logged.
+  A punishment that was saved is never reported as failed because of a sync or webhook problem.
+* **Sync:** servers exchange kicks / mute changes / staff alerts through the database every
+  `sync.poll-interval-seconds` (default 2).
+* `moderation.bypass` is checked on the server the target is currently on.
 
 ## Build
 

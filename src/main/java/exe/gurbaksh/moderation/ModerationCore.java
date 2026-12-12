@@ -18,6 +18,7 @@ import exe.gurbaksh.moderation.platform.Platform;
 import exe.gurbaksh.moderation.service.LoginService;
 import exe.gurbaksh.moderation.service.MuteCache;
 import exe.gurbaksh.moderation.service.PlayerDirectory;
+import exe.gurbaksh.moderation.service.PlayerResolver;
 import exe.gurbaksh.moderation.service.PunishmentService;
 import exe.gurbaksh.moderation.service.SyncService;
 import exe.gurbaksh.moderation.webhook.DiscordWebhook;
@@ -52,6 +53,7 @@ public final class ModerationCore {
     private EventRepository events;
     private MuteCache muteCache;
     private PlayerDirectory directory;
+    private PlayerResolver resolver;
     private SyncService sync;
     private LoginService login;
     private PunishmentService service;
@@ -68,7 +70,12 @@ public final class ModerationCore {
 
     public static ModerationCore start(Platform platform) throws IOException, SQLException {
         ModerationCore core = new ModerationCore(platform);
-        core.init();
+        try {
+            core.init();
+        } catch (Exception e) {
+            core.shutdown(); // do not leak threads or pool connections after a failed start
+            throw e;
+        }
         return core;
     }
 
@@ -91,6 +98,7 @@ public final class ModerationCore {
 
         muteCache = new MuteCache(this);
         directory = new PlayerDirectory(this);
+        resolver = new PlayerResolver(this);
         webhook = new DiscordWebhook(this);
         service = new PunishmentService(this);
         login = new LoginService(this);
@@ -174,6 +182,7 @@ public final class ModerationCore {
     public EventRepository events() { return events; }
     public MuteCache muteCache() { return muteCache; }
     public PlayerDirectory directory() { return directory; }
+    public PlayerResolver resolver() { return resolver; }
     public SyncService sync() { return sync; }
     public LoginService login() { return login; }
     public PunishmentService service() { return service; }

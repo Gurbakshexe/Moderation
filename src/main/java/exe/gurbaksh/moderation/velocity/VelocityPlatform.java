@@ -73,6 +73,11 @@ final class VelocityPlatform implements Platform {
         server.getConsoleCommandSource().sendMessage(message);
     }
 
+    @Override
+    public boolean knowsNetwork() {
+        return true;
+    }
+
     /** Velocity cannot cancel signed chat on 1.19.1+, so mutes are enforced by the backend servers. */
     @Override
     public boolean enforcesChat() {

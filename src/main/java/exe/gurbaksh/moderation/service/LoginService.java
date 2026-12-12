@@ -3,6 +3,7 @@ package exe.gurbaksh.moderation.service;
 import exe.gurbaksh.moderation.ModerationCore;
 import exe.gurbaksh.moderation.model.Punishment;
 import exe.gurbaksh.moderation.model.PunishmentType;
+import exe.gurbaksh.moderation.util.IpUtil;
 import net.kyori.adventure.text.Component;
 
 import java.sql.SQLException;
@@ -24,7 +25,8 @@ public final class LoginService {
      *
      * @return the ban screen to show, or empty when the player may join
      */
-    public Optional<Component> handleLogin(UUID uuid, String name, String ip) {
+    public Optional<Component> handleLogin(UUID uuid, String name, String rawIp) {
+        String ip = IpUtil.usable(rawIp, core.config().bool("settings.ignore-private-ips", true));
         try {
             core.players().upsert(uuid, name, ip, System.currentTimeMillis());
             core.directory().add(name);

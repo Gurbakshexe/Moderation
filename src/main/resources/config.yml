@@ -36,6 +36,14 @@ settings:
   # If the database is unreachable during login: true = let the player in,
   # false = deny the login with the "login-error" message.
   fail-open: true
+  # Ignore loopback / LAN / docker addresses for IP bans. Keep this true behind a proxy so a
+  # backend that only sees the proxy's address can never IP-ban everyone. Set false only on LAN test servers.
+  ignore-private-ips: true
+  # What to do when staff punish a name that never joined the network:
+  #   disabled - refuse (safest)
+  #   mojang   - look the name up at Mojang (online-mode / premium networks)
+  #   offline  - use the offline-mode UUID (cracked / offline-mode networks)
+  unknown-players: "disabled"
 
 # Cross-server sync. Every instance checks the database for new events
 # (kicks, mute changes, staff notifications) at this interval.

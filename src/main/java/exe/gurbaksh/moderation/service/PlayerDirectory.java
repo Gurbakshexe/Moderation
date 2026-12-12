@@ -32,6 +32,9 @@ public final class PlayerDirectory {
     }
 
     public void add(String name) {
+        if (names.size() > 20_000) {
+            names.clear(); // refreshed from the database within a minute
+        }
         names.add(name);
     }
 
